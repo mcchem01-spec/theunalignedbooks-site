@@ -1,0 +1,42 @@
+# robots.txt for https://theunalignedbooks.com
+# Allow search engines and AI search crawlers to read the site.
+# (Blocking OAI-SearchBot, ChatGPT-User, PerplexityBot, Bingbot, Googlebot, etc. would keep the book OUT of AI answers.)
+
+User-agent: *
+Allow: /
+
+# AI search / answer-engine crawlers (explicitly allowed)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://theunalignedbooks.com/sitemap.xml
