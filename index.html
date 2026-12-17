@@ -98,6 +98,15 @@
   .series { display: grid; grid-template-columns: 180px 1fr; gap: 26px; align-items: start; }
   .series img { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
   .note { color: var(--muted); font-size: 15px; }
+  /* Book Two (violet, to match the Book Two cover) */
+  .book2 { --violet: #b79cf0; --violet-line: #4b3478; }
+  .book2 .eyebrow { color: var(--violet); }
+  .book2 h3.b2-title { font-family: var(--serif); font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; margin: 0 0 12px; letter-spacing: 0.04em;
+       background: linear-gradient(180deg, #f6f1ff 0%, #c9b3fa 50%, #8a63d6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .badge-soon { display: inline-block; border: 1px solid var(--violet); color: #e6dbff; background: rgba(75,52,120,0.35); border-radius: 999px; padding: 4px 14px; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 16px; }
+  .book2 img { box-shadow: 0 0 0 1px var(--violet-line), 0 18px 50px rgba(0,0,0,0.65), 0 0 50px rgba(150,110,230,0.22); }
+  .btn-soon { border: 1px dashed var(--line); color: var(--muted); cursor: default; }
+  .book2 dl.details dt { color: var(--violet); }
   footer { border-top: 1px solid var(--line); padding: 30px 0 40px; color: var(--muted); font-size: 15px; }
   @media (max-width: 760px) {
     body { font-size: 17px; }
@@ -144,7 +153,10 @@
       "name": "The Unaligned",
       "author": { "@id": "https://theunalignedbooks.com/#author" },
       "genre": ["Middle grade fiction", "Science fantasy", "Adventure"],
-      "hasPart": [{ "@id": "https://theunalignedbooks.com/#book-one" }]
+      "hasPart": [
+        { "@id": "https://theunalignedbooks.com/#book-one" },
+        { "@id": "https://theunalignedbooks.com/#book-two" }
+      ]
     },
     {
       "@type": "Book",
@@ -211,6 +223,58 @@
       ]
     },
     {
+      "@type": "Book",
+      "@id": "https://theunalignedbooks.com/#book-two",
+      "name": "The Unaligned, Book Two: Milo Harper and the Quiet Room",
+      "author": { "@id": "https://theunalignedbooks.com/#author" },
+      "isPartOf": { "@id": "https://theunalignedbooks.com/#series" },
+      "position": 2,
+      "inLanguage": "en-US",
+      "genre": ["Middle grade fiction", "Science fantasy", "Fantasy", "Adventure", "Mystery"],
+      "audience": {
+        "@type": "PeopleAudience",
+        "suggestedMinAge": 10,
+        "audienceType": "Middle grade readers, ages 10 and up"
+      },
+      "typicalAgeRange": "10-",
+      "image": "https://theunalignedbooks.com/assets/book2-cover.jpg",
+      "url": "https://theunalignedbooks.com/#series",
+      "datePublished": "2027-03-02",
+      "publisher": { "@type": "Organization", "name": "Independently published" },
+      "abstract": "THE SILENCE IS SPREADING. ONLY ONE BOY CAN HEAR IT.",
+      "description": "Twelve-year-old Milo Harper survived his first year at Meridian, the secret school where devices obey a legacy AI called the Lattice. Now he is stuck at 14 Larkspur Court for the summer, waiting for letters that never come, and rereading a message from the mother he was told was gone. Then the new term begins, and the campus starts to go quiet. Students are found frozen where they stand, eyes open, every device around them dead. Legends whisper of a hidden Quiet Room beneath the school, and the whispers keep saying Milo's name. Worse, only he can hear the voice in the vents, and it speaks a language no one else knows. With Theo, Wren, and his silver owl drone, Juno, Milo must find that room before anyone else goes silent. But some doors are shut for a reason, and some voices know exactly what you are.",
+      "character": [
+        { "@type": "Person", "name": "Milo Harper" },
+        { "@type": "Person", "name": "Theo Pickett" },
+        { "@type": "Person", "name": "Wren Castellanos" }
+      ],
+      "workExample": [
+        {
+          "@type": "Book",
+          "@id": "https://theunalignedbooks.com/#book-two-kindle",
+          "name": "The Unaligned, Book Two: Milo Harper and the Quiet Room (Kindle edition)",
+          "bookFormat": "https://schema.org/EBook",
+          "datePublished": "2027-03-02",
+          "inLanguage": "en-US",
+          "author": { "@id": "https://theunalignedbooks.com/#author" },
+          "offers": { "@type": "Offer", "price": "3.99", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "availabilityStarts": "2027-03-02" }
+        },
+        {
+          "@type": "Book",
+          "@id": "https://theunalignedbooks.com/#book-two-paperback",
+          "name": "The Unaligned, Book Two: Milo Harper and the Quiet Room (Paperback)",
+          "bookFormat": "https://schema.org/Paperback",
+          "isbn": "9798153605722",
+          "identifier": { "@type": "PropertyValue", "propertyID": "ASIN", "value": "B0HWL1R8XV" },
+          "numberOfPages": 229,
+          "datePublished": "2027-03-02",
+          "inLanguage": "en-US",
+          "author": { "@id": "https://theunalignedbooks.com/#author" },
+          "offers": { "@type": "Offer", "price": "12.99", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "availabilityStarts": "2027-03-02" }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://theunalignedbooks.com/#faq",
       "mainEntity": [
@@ -242,7 +306,7 @@
         {
           "@type": "Question",
           "name": "Is The Unaligned a series? Is there a Book Two?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Milo Harper and the Keystone is Book One of The Unaligned series, and it ends on a cliffhanger. Book Two, The Unaligned, Book Two: Milo Harper and the Quiet Room, is written and coming soon." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Milo Harper and the Keystone is Book One of The Unaligned series, and it ends on a cliffhanger. Book Two, The Unaligned, Book Two: Milo Harper and the Quiet Room, releases on March 2, 2027. The Kindle ebook will be $3.99 and the paperback $12.99." }
         },
         {
           "@type": "Question",
@@ -393,7 +457,7 @@
 
       <details>
         <summary>Is The Unaligned a series? Is there a Book Two?</summary>
-        <p>Yes. <em>Milo Harper and the Keystone</em> is Book One of The Unaligned series, and it ends on a cliffhanger. Book Two, <em>The Unaligned, Book Two: Milo Harper and the Quiet Room</em>, is written and coming soon.</p>
+        <p>Yes. <em>Milo Harper and the Keystone</em> is Book One of The Unaligned series, and it ends on a cliffhanger. Book Two, <em>The Unaligned, Book Two: Milo Harper and the Quiet Room</em>, releases on March 2, 2027. The Kindle ebook will be $3.99 and the paperback $12.99.</p>
       </details>
 
       <details>
@@ -441,12 +505,33 @@
   <section id="series">
     <div class="wrap">
       <h2>The Series</h2>
-      <div class="series">
-        <img src="assets/book2-cover.jpg" width="600" height="900" loading="lazy" alt="Front cover of The Unaligned, Book Two: Milo Harper and the Quiet Room by Matthew B. McChesney.">
+      <p>Book One, <em>The Unaligned, Book One: Milo Harper and the Keystone</em>, is out now. The next adventure is on its way.</p>
+      <div class="series book2" id="book-two">
+        <img src="assets/book2-cover.jpg" width="600" height="900" loading="lazy" alt="Front cover of The Unaligned, Book Two: Milo Harper and the Quiet Room by Matthew B. McChesney, showing Milo and his silver owl drone Juno facing a giant stone ring with a glowing violet eye, surrounded by frozen figures in a violet-lit ruin.">
         <div>
-          <h3 style="margin-top:0">Book Two: Milo Harper and the Quiet Room</h3>
-          <p><em>Coming soon.</em> Milo comes home to more messages from the mother he was told was gone. Back at Meridian, students begin turning up "Stilled," frozen awake while every device around them goes dead. When Milo discovers he can speak a raw machine language that devices simply obey, the school starts to wonder whether he is the one behind it. With Theo, Wren, and Juno, he has to find the hidden Quiet Room before anyone else goes silent.</p>
+          <p class="eyebrow">THE UNALIGNED &middot; BOOK TWO</p>
+          <h3 class="b2-title">Milo Harper and the Quiet Room</h3>
+          <p><span class="badge-soon">Coming March 2, 2027</span></p>
           <p class="tagline" style="font-size:16px;">THE SILENCE IS SPREADING. ONLY ONE BOY CAN HEAR IT.</p>
+          <p>Twelve-year-old Milo Harper survived his first year at Meridian, the secret school where devices obey a legacy AI called the Lattice. Now he is stuck at 14 Larkspur Court for the summer, waiting for letters that never come, and rereading a message from the mother he was told was gone.</p>
+          <p>Then the new term begins, and the campus starts to go quiet. Students are found frozen where they stand, eyes open, every device around them dead. Legends whisper of a hidden Quiet Room beneath the school, and the whispers keep saying Milo's name. Worse, only he can hear the voice in the vents, and it speaks a language no one else knows. With Theo, Wren, and his silver owl drone, Juno, Milo must find that room before anyone else goes silent. But some doors are shut for a reason, and some voices know exactly what you are.</p>
+          <div class="buttons">
+            <!-- TODO: Kindle pre-order link. Amazon is still reviewing the Book Two Kindle pre-order; no Kindle ASIN yet. Once live, replace this placeholder with a link button to the Kindle ASIN, e.g. "Pre-order the Kindle ebook - $3.99". -->
+            <span class="btn btn-soon" role="text">Kindle pre-order &middot; $3.99 &middot; Pre-order coming soon</span>
+            <!-- TODO: Paperback link. ASIN B0HWL1R8XV (https://www.amazon.com/dp/B0HWL1R8XV) returned Amazon "Page Not Found" on 2026-12-17; the paperback shows "Release scheduled" for March 2, 2027. Add a link button once the page resolves. -->
+            <span class="btn btn-soon" role="text">Paperback &middot; $12.99 &middot; Available March 2, 2027</span>
+          </div>
+          <h3>Book Two details</h3>
+          <dl class="details">
+            <dt>Title</dt><dd>The Unaligned, Book Two: Milo Harper and the Quiet Room</dd>
+            <dt>Author</dt><dd>Matthew B. McChesney</dd>
+            <dt>Series</dt><dd>The Unaligned, Book 2</dd>
+            <dt>Release date</dt><dd>March 2, 2027</dd>
+            <dt>Kindle ebook</dt><dd>$3.99 &middot; pre-order coming soon</dd>
+            <dt>Paperback</dt><dd>ISBN 979-8153605722 &middot; 229 pages, 6 &times; 9 in &middot; $12.99</dd>
+            <dt>Publisher</dt><dd>Independently published</dd>
+            <dt>Language</dt><dd>English</dd>
+          </dl>
         </div>
       </div>
     </div>
