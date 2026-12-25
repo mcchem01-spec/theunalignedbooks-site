@@ -107,6 +107,22 @@
   .book2 img { box-shadow: 0 0 0 1px var(--violet-line), 0 18px 50px rgba(0,0,0,0.65), 0 0 50px rgba(150,110,230,0.22); }
   .btn-soon { border: 1px dashed var(--line); color: var(--muted); cursor: default; }
   .book2 dl.details dt { color: var(--violet); }
+  /* Email-list signup (draft) */
+  .signup-card { max-width: 720px; margin: 0 auto; text-align: center; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 34px 30px 28px;
+       box-shadow: 0 18px 50px rgba(0,0,0,0.45), 0 0 50px rgba(95,184,234,0.10); }
+  .signup-card h2::after { margin-left: auto; margin-right: auto; background: linear-gradient(90deg, transparent, var(--amber), transparent); width: 120px; }
+  .signup-card .lead { margin-bottom: 22px; }
+  .signup-form { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 0 0 16px; }
+  .signup-form input[type="email"] { flex: 1 1 280px; max-width: 380px; padding: 12px 16px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg-2); color: var(--text); font: inherit; font-size: 17px; }
+  .signup-form input[type="email"]::placeholder { color: var(--muted); }
+  .signup-form input[type="email"]:focus { outline: 2px solid var(--blue); outline-offset: 2px; border-color: var(--blue); }
+  .signup-form button { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+  .signup-guardian { font-size: 16px; color: var(--text); margin: 0 0 10px; }
+  .signup-guardian label { cursor: pointer; }
+  .signup-guardian input { accent-color: var(--amber); width: 17px; height: 17px; vertical-align: -3px; margin-right: 6px; }
+  .signup-card .note { margin: 0; }
+  .signup-card .signup-confirm-note { margin: 0 0 12px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   footer { border-top: 1px solid var(--line); padding: 30px 0 40px; color: var(--muted); font-size: 15px; }
   @media (max-width: 760px) {
     body { font-size: 17px; }
@@ -343,6 +359,7 @@
       <a href="#faq">FAQ</a>
       <a href="#similar">Similar Books</a>
       <a href="#series">Series</a>
+      <a href="#signup">Bonus Story</a>
       <a href="#about-the-author">Author</a>
     </nav>
   </div>
@@ -533,6 +550,25 @@
             <dt>Language</dt><dd>English</dd>
           </dl>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMAIL SIGNUP: Kit (ConvertKit) form 10381032. A plain HTML POST sends the signup to Kit, which shows its own confirmation page. -->
+  <section id="signup" aria-labelledby="signup-heading">
+    <div class="wrap">
+      <div class="signup-card">
+        <p class="eyebrow">THE UNALIGNED &middot; READERS' LIST</p>
+        <h2 id="signup-heading">Get a Free Bonus Story from Meridian</h2>
+        <p class="lead">Join The Unaligned readers' list and we'll send you a free bonus story set between Book One and Book Two, plus news when <em>Milo Harper and the Quiet Room</em> arrives on March 2, 2027.</p>
+        <form id="signup-form" class="signup-form" action="https://app.kit.com/forms/10381032/subscriptions" method="post" data-sv-form="10381032" data-uid="032da7b88a">
+          <label class="sr-only" for="signup-email">Parent or guardian email address</label>
+          <input type="email" id="signup-email" name="email_address" autocomplete="email" placeholder="Parent or guardian email" required>
+          <button type="submit" class="btn btn-primary">Send Me the Bonus Story</button>
+        </form>
+        <p class="note signup-confirm-note">Check your inbox to confirm, and your story will download right away.</p>
+        <p class="signup-guardian"><label><input type="checkbox" name="guardian_confirm" value="yes" required form="signup-form"> I am a parent, guardian, teacher, or other adult, or I am 13 or older.</label></p>
+        <p class="note">Parents and guardians, please sign up for your young reader. We don't collect email addresses directly from children. We'll only email you about The Unaligned by Matthew B. McChesney, and you can unsubscribe anytime.</p>
       </div>
     </div>
   </section>
